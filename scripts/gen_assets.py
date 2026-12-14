@@ -150,6 +150,60 @@ for i, (n, t, st, c) in enumerate(rows):
     b += f'<g transform="translate({810-w},{y+15})">{p}</g>'
 save("projects/vams-3.svg", frame(900, 740, A, b, 3))
 
+# ---------------------------------------------------------------- Mi-CORE (amber / energy)
+A = "#FACC15"
+GREEN = "#34D399"
+b = window(60, 40, 680, 320, "Mi-CORE · Energy Overview")
+for i, (lbl, val, unit, c) in enumerate([("Solar PV", "412", "kW", A), ("BESS", "86", "% SoC", GREEN), ("Grid", "57", "kW", "#60A5FA")]):
+    x = 90 + i * 212
+    b += R(x, 90, 190, 110, PANEL2, 14, LINE)
+    b += T(x + 18, 120, lbl, 14, MUTED)
+    b += T(x + 18, 172, val, 40, c, 700) + T(x + 18 + len(val) * 25, 172, unit, 14, MUTED)
+b += T(90, 240, "Generation today", 15, INK, 500)
+pts = [(90 + i * 27, 330 - v) for i, v in enumerate([4, 6, 10, 20, 34, 50, 62, 70, 74, 72, 66, 54, 40, 26, 14, 8, 5, 4, 4, 4, 4, 4, 4])]
+d = "M" + " L".join(f"{x} {y}" for x, y in pts)
+b += f'<path d="{d} L{pts[-1][0]} 330 L90 330 Z" fill="{A}" opacity="0.15"/>'
+b += f'<path d="{d}" stroke="{A}" stroke-width="3" fill="none" stroke-linejoin="round"/>'
+save("projects/micore-1.svg", frame(800, 400, A, b, 21))
+
+b = window(50, 40, 700, 480, "Alarms")
+al = [("CRITICAL", "Inverter 03 · Over-temperature", "2 min ago", "#F87171"),
+      ("MAJOR", "BESS Rack 2 · Cell imbalance", "14 min ago", "#FB923C"),
+      ("MINOR", "Meter DPM-07 · Comms timeout", "32 min ago", A),
+      ("CLEARED", "PV String 12 · Low output", "1 h ago", GREEN),
+      ("CLEARED", "Grid · Voltage sag", "3 h ago", GREEN),
+      ("INFO", "Daily report generated", "6 h ago", "#60A5FA")]
+for i, (sev, msg, t, c) in enumerate(al):
+    y = 85 + i * 70
+    b += R(80, y, 640, 56, PANEL2, 12)
+    b += R(80, y, 6, 56, c, 3)
+    p, w = pill(0, 0, sev, c, 11)
+    b += f'<g transform="translate(104,{y+15})">{p}</g>'
+    b += T(230, y + 34, msg, 15, INK, 500) + T(700, y + 34, t, 13, MUTED, 400, "end")
+save("projects/micore-2.svg", frame(800, 560, A, b, 22))
+
+b = window(40, 40, 820, 660, "Mi-CORE · Dashboard")
+b += R(40, 80, 190, 620, "#121418", 0)
+for i, item in enumerate(["Dashboard", "Solar PV", "BESS", "Power Meters", "Alarms", "Reports", "Admin"]):
+    y = 120 + i * 46
+    if i == 0:
+        b += R(56, y - 22, 158, 36, A, 10, op=0.15)
+    b += T(76, y + 2, item, 15, A if i == 0 else MUTED, 500)
+b += T(260, 120, "Power flow · live", 18, INK, 600)
+p, _ = pill(430, 102, "LIVE", GREEN)
+b += p
+nodes = [(330, 230, "PV", A), (545, 230, "SITE", INK), (760, 230, "GRID", "#60A5FA"), (545, 390, "BESS", GREEN)]
+for (x1, y1), (x2, y2), c in [((330, 230), (545, 230), A), ((545, 230), (760, 230), "#60A5FA"), ((545, 230), (545, 390), GREEN)]:
+    b += f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{c}" stroke-width="3" stroke-dasharray="8 8" opacity="0.8"/>'
+for x, y, lbl, c in nodes:
+    b += f'<circle cx="{x}" cy="{y}" r="44" fill="{PANEL2}" stroke="{c}" stroke-width="3"/>' + T(x, y + 6, lbl, 15, c, 700, "middle", ls=1)
+b += T(260, 480, "Energy trend · last 7 days", 15, INK, 500)
+for i, (s_, g) in enumerate([(62, 20), (70, 16), (48, 30), (76, 12), (80, 10), (66, 18), (72, 14)]):
+    x = 280 + i * 78
+    b += R(x, 670 - s_ * 1.8, 26, s_ * 1.8, A, 5, op=0.85)
+    b += R(x + 30, 670 - g * 1.8, 26, g * 1.8, "#60A5FA", 5, op=0.6)
+save("projects/micore-3.svg", frame(900, 740, A, b, 23))
+
 # ---------------------------------------------------------------- FraudX (orange)
 A = "#FB923C"
 b = window(60, 40, 680, 320, "FraudX · Payment Risk")

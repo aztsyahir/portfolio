@@ -65,13 +65,27 @@ function ProjectCard({
         {/* Bottom row */}
         <div className="flex gap-3 sm:gap-4">
           <div className="flex w-[40%] flex-col gap-3 sm:gap-4">
-            <img
-              src={project.col1[0]}
-              alt={`${project.name} screen 1`}
-              loading="lazy"
-              className={`w-full object-cover ${IMG_RADIUS}`}
-              style={{ height: 'clamp(110px, 14vw, 210px)' }}
-            />
+            {project.logo ? (
+              <div
+                className={`flex w-full items-center justify-center p-4 sm:p-6 md:p-8 ${IMG_RADIUS}`}
+                style={{ height: 'clamp(110px, 14vw, 210px)', background: project.logo.background }}
+              >
+                <img
+                  src={project.logo.src}
+                  alt={`${project.name} logo`}
+                  loading="lazy"
+                  className="max-h-full w-full object-contain"
+                />
+              </div>
+            ) : (
+              <img
+                src={project.col1[0]}
+                alt={`${project.name} screen 1`}
+                loading="lazy"
+                className={`w-full object-cover ${IMG_RADIUS}`}
+                style={{ height: 'clamp(110px, 14vw, 210px)' }}
+              />
+            )}
             <img
               src={project.col1[1]}
               alt={`${project.name} screen 2`}

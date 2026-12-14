@@ -2,11 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 
 // Original illustrations generated for this portfolio: skill tiles on row 1, project screens on row 2.
 const SKILL_TILES = Array.from({ length: 12 }, (_, i) => `/images/skills/skill-${String(i + 1).padStart(2, '0')}.svg`);
-const PROJECT_TILES = ['vams', 'fraudx', 'kiosk', 'nav'].flatMap((p) =>
-  [1, 2, 3].map((n) => `/images/projects/${p}-${n}.svg`)
-);
+const PROJECT_KEYS = ['vams', 'micore', 'fraudx', 'kiosk', 'nav'];
 // Interleave so neighbouring screens come from different projects
-const PROJECT_ROW = [0, 1, 2].flatMap((n) => [0, 1, 2, 3].map((p) => PROJECT_TILES[p * 3 + n]));
+const PROJECT_ROW = [1, 2, 3].flatMap((n) => PROJECT_KEYS.map((p) => `/images/projects/${p}-${n}.svg`));
 
 const ROW_1 = [...SKILL_TILES, ...SKILL_TILES, ...SKILL_TILES];
 const ROW_2 = [...PROJECT_ROW, ...PROJECT_ROW, ...PROJECT_ROW];
