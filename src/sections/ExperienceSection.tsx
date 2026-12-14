@@ -1,6 +1,6 @@
-import { Award, GraduationCap } from 'lucide-react';
+import { Award, GraduationCap, Sparkles } from 'lucide-react';
 import FadeIn from '../components/FadeIn';
-import { EDUCATION, EXPERIENCE, HIGHLIGHTS, SKILLS } from '../data/profile';
+import { AI_TOOLS, EDUCATION, EXPERIENCE, HIGHLIGHTS, LANGUAGES, SKILLS } from '../data/profile';
 
 const INK = '#0C0C0C';
 const BORDER = '1px solid rgba(12, 12, 12, 0.15)';
@@ -98,7 +98,11 @@ export default function ExperienceSection() {
             <ul className="flex flex-col">
               {HIGHLIGHTS.map((h) => (
                 <li key={h.label} className="flex items-start gap-4 py-3" style={{ borderBottom: BORDER }}>
-                  <Award className="mt-0.5 h-5 w-5 flex-shrink-0" strokeWidth={1.5} />
+                  {h.icon ? (
+                    <img src={h.icon} alt="" loading="lazy" className="mt-0.5 h-5 w-5 flex-shrink-0 rounded-md" />
+                  ) : (
+                    <Award className="mt-0.5 h-5 w-5 flex-shrink-0" strokeWidth={1.5} />
+                  )}
                   <span className="flex-1 font-light" style={{ fontSize: 'clamp(0.9rem, 1.3vw, 1.05rem)' }}>
                     {h.label}
                   </span>
@@ -123,6 +127,39 @@ export default function ExperienceSection() {
               </li>
             ))}
           </ul>
+
+          <div className="mt-12 grid gap-12 md:grid-cols-2">
+            <div>
+              <p className="mb-4 font-medium uppercase tracking-widest opacity-60">AI tools & IDEs</p>
+              <ul className="flex flex-wrap gap-2 sm:gap-3">
+                {AI_TOOLS.map((t) => (
+                  <li
+                    key={t.name}
+                    className="flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-medium uppercase tracking-wider text-white sm:px-5 sm:py-2 sm:text-base"
+                    style={{ background: INK }}
+                  >
+                    {t.logo ? (
+                      <img src={t.logo} alt="" loading="lazy" className="h-5 w-5 flex-shrink-0 rounded object-contain" />
+                    ) : (
+                      <Sparkles className="h-5 w-5 flex-shrink-0" strokeWidth={1.75} />
+                    )}
+                    {t.name}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <p className="mb-4 font-medium uppercase tracking-widest opacity-60">Languages</p>
+              <ul className="flex flex-col">
+                {LANGUAGES.map((l) => (
+                  <li key={l.name} className="flex justify-between py-2" style={{ borderBottom: BORDER }}>
+                    <span className="font-medium">{l.name}</span>
+                    <span className="font-light opacity-60">{l.level}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </FadeIn>
       </div>
     </section>
